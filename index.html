@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>石綿事前調査報告フォーム</title>
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-view" class="form-container">
+        <p class="credit-title">株式会社　堀内トランスポート</p>
+        <h1>ログイン</h1>
+        <div class="form-section">
+            <label for="loginOperatorCode">担当者コード</label>
+            <input type="text" id="loginOperatorCode" inputmode="numeric" placeholder="担当者コードを入力">
+            <button type="button" id="loginButton" class="btn" style="margin-top: 20px;">ログイン</button>
+        </div>
+        <div id="login-status"></div>
+    </div>
+
+    <div id="report-view" class="form-container" style="display:none;">
+        <p class="credit-title">株式会社　堀内トランスポート</p>
+        <h1>石綿事前調査報告フォーム</h1>
+        <p id="welcome-message"></p>
+
+        <form id="reportForm" novalidate>
+            <input type="hidden" id="operatorName" name="operatorName">
+
+            <div class="form-section">
+                <h2>基本情報</h2>
+                <label for="email">メールアドレス</label>
+                <input type="email" id="email" name="email" placeholder="確認返信用メールアドレス">
+
+                <label for="operatorCode" class="required">担当者コード</label>
+                <input type="text" id="operatorCode" name="operatorCode" readonly style="background-color:#eee;">
+            </div>
+
+            <div class="form-section">
+                <h2>顧客・案件情報</h2>
+                <label for="visitDate" class="required">お伺い日</label>
+                <input type="date" id="visitDate" name="visitDate">
+
+                <label for="orderNumber" class="required">受注番号</label>
+                <div class="note">QRコードを読み取ると、受注番号・顧客名・住所が自動入力されます。</div>
+                <div class="input-with-icon">
+                    <input type="text" id="orderNumber" name="orderNumber">
+                    <span class="qr-icon">📷</span>
+                </div>
+
+                <label for="customerName" class="required">顧客名（施設名）</label>
+                <input type="text" id="customerName" name="customerName">
+
+                <label for="address" class="required">住所</label>
+                <input type="text" id="address" name="address" placeholder="例: 神奈川県横浜市西区南幸１丁目１−１">
+            </div>
+
+            <div class="form-section">
+                <h2>調査内容</h2>
+                
+                <label class="required">建築物等の概要（１つ選択）</label>
+                <div class="choice-group" id="buildingTypeGroup">
+                  <label><input type="radio" name="buildingType" value="木造" checked> 木造</label>
+                  <label><input type="radio" name="buildingType" value="S造"> S造</label>
+                  <label><input type="radio" name="buildingType" value="SRC造"> SRC造</label>
+                  <label><input type="radio" name="buildingType" value="RC造"> RC造</label>
+                  <label><input type="radio" name="buildingType" value="その他工作物"> その他工作物</label>
+                </div>
+                
+                <label for="constructionYear" class="required">施工年（西暦）</label>
+                <div class="note">不明の場合は「0」と入力してください</div>
+                <input type="text" inputmode="numeric" id="constructionYear" name="constructionYear" placeholder="例: 1990">
+                
+                <label for="floorArea" class="required">延床面積(㎡)</label>
+                <div class="note">不明の場合は「0」と入力してください</div>
+                <input type="number" inputmode="numeric" id="floorArea" name="floorArea" placeholder="例: 120">
+                
+                <label class="required">調査対象材料（複数選択可）</label>
+                <div class="choice-group" id="materialsGroup">
+                    <label><input type="checkbox" name="materials" value="全ての建築材料"> 全ての建築材料</label>
+                    <label><input type="checkbox" name="materials" value="吹付け材"> 吹付け材</label>
+                    <label><input type="checkbox" name="materials" value="保温材"> 保温材</label>
+                    <label><input type="checkbox" name="materials" value="断熱材"> 断熱材</label>
+                    <label><input type="checkbox" name="materials" value="その他"> その他</label>
+                </div>
+
+                <label class="required">調査方法（複数選択可）</label>
+                <div class="choice-group" id="methodsGroup">
+                    <label><input type="checkbox" name="methods" value="現地調査"> 現地調査</label>
+                    <label><input type="checkbox" name="methods" value="書面調査"> 書面調査</label>
+                    <label><input type="checkbox" name="methods" value="分析調査"> 分析調査</label>
+                </div>
+
+                <label class="required">特定建築材料の有無（１つ選択）</label>
+                <div class="choice-group" id="specificMaterialsGroup">
+                    <label><input type="radio" name="hasSpecificMaterials" value="みなし" checked> みなし</label>
+                    <label><input type="radio" name="hasSpecificMaterials" value="有り"> 有り</label>
+                    <label><input type="radio" name="hasSpecificMaterials" value="無し"> 無し</label>
+                </div>
+                
+                <label for="notes">特記事項</label>
+                <textarea id="notes" name="notes"></textarea>
+            </div>
+
+            <button type="submit" id="submitButton" class="btn">報告する</button>
+        </form>
+
+        <div id="status"></div>
+    </div>
+
+    <div id="qr-modal">
+      <div id="qr-reader"></div>
+      <button type="button" id="qr-close-btn">スキャン中止</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
